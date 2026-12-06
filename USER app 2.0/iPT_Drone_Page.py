@@ -105,7 +105,7 @@ FRAME_SKIP = 1
 DISPLAY_SIZE = (900, 600)
 
 EMAIL_SENDER = "gaiasentinel@gmail.com"
-EMAIL_PASSWORD = "gkaebatusfvipaec"
+EMAIL_PASSWORD = os.environ.get("GAIA_EMAIL_PASSWORD", "")
 EMAIL_FROM_NAME = "Gaia Sentinel Alerts"
 ALERT_RECIPIENT = "vain.blackmail@gmail.com"
 ALERT_COOLDOWN = 60

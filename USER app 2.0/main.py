@@ -8,8 +8,7 @@ import dht
 # ------ CONFIG (fill these) ------
 SERVER_IP = "192.168.1.7"
 SERVER_PORT = "5050"
-WIFI_SSID = "Kamesh S"
-WIFI_PASS = "Abinaav@09"
+from local_config import WIFI_SSID, WIFI_PASS
 CLIENT_ID = "GS-AIR-ZAKHDB"
 
 RECONNECT_DELAY = 5      # seconds between WiFi retries

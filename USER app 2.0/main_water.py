@@ -8,8 +8,7 @@ import gc
 # ---------------- CONFIG ----------------
 SERVER_IP   = "10.17.13.168"
 SERVER_PORT = 10000
-WIFI_SSID   = "Kamesh S"
-WIFI_PASS   = "Abinaav@09"
+from local_config import WIFI_SSID, WIFI_PASS
 CLIENT_ID   = "GS-WATER-W0YGX2"
 
 RECONNECT_DELAY = 5

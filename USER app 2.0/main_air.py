@@ -7,8 +7,7 @@ import utime
 import dht
 
 SERVER_IP = "10.99.109.114"
-WIFI_SSID = "Arvindhan"
-WIFI_PASS = "gundumani"
+from local_config import WIFI_SSID, WIFI_PASS
 CLIENT_ID = "GS-AIR-NMMOPX"
 SERVER_PORT = 5050
 
