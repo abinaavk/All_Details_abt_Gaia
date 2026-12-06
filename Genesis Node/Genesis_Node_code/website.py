@@ -8,9 +8,11 @@ micropython.alloc_emergency_exception_buf(100)
 node_id = "GS-GENESIS-KVKHGS"
 
 # ─── 1. GLOBAL CONFIGURATION ───
+from local_config import AP_PASSWORD
+
 class Config:
     AP_SSID = node_id
-    AP_PASS = "arv123456"
+    AP_PASS = AP_PASSWORD
     AP_IP = "192.168.4.1"
     WIFI_FILE = "gaia_wifi.json"
     SENSOR_FILE = "genesis_data.json"

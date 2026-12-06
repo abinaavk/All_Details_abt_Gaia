@@ -93,7 +93,7 @@ class ProgramESP8266Window(CTkToplevel):
                                    border_color="#2a5f55",
                                    border_width=2,
                                    text_color=self.colors["text"])
-        self.ssid_entry.insert(0, 'Arvindhan')
+
         self.ssid_entry.pack(fill="x", padx=20, pady=(0, 12))
 
         # Password
@@ -107,7 +107,7 @@ class ProgramESP8266Window(CTkToplevel):
                                    border_width=2,
                                    text_color=self.colors["text"])
         self.pass_entry.pack(fill="x", padx=20, pady=(0, 15))
-        self.pass_entry.insert(0, 'gundumani')
+
 
         # COM port detection
         panel2 = CTkFrame(panel, fg_color=self.colors["panel"], corner_radius=18)
@@ -293,6 +293,10 @@ class ProgramESP8266Window(CTkToplevel):
             client_id = f"GS-{self.aw}-{generate_random()}"
             node_password = f"{generate_password()}"
 
+            # Keep credentials in an ignored file instead of modifying tracked firmware.
+            with open("local_config.py", "w", encoding="utf-8") as config_file:
+                config_file.write(f"WIFI_SSID = {ssid!r}\nWIFI_PASS = {pwd!r}\n")
+
             MICROPYTHON_FIRMWARE_ESP32 = "ESP32_GENERIC-20250911-v1.26.1.bin"
             MICROPYTHON_FIRMWARE_ESP8266 = "ESP8266_GENERIC-20250911-v1.26.1.bin"  # <-- put your esp8266 fw here
 
@@ -300,7 +304,7 @@ class ProgramESP8266Window(CTkToplevel):
                 MAIN_FILE = "main_air.py"
 
                 self.log('Updating main_air.py...')
-                modify_main_py(MAIN_FILE,{"SERVER_IP": ip_address, "WIFI_SSID": ssid, "WIFI_PASS": pwd, "SERVER_PORT": port1, "CLIENT_ID": client_id})
+                modify_main_py(MAIN_FILE,{"SERVER_IP": ip_address, "SERVER_PORT": port1, "CLIENT_ID": client_id})
                 self.log('Updating Files Completed.')
 
                 self.log('Flashing ESP32 (AIR node)...')
@@ -309,7 +313,7 @@ class ProgramESP8266Window(CTkToplevel):
                 time.sleep(3)
 
                 self.log('Uploading Files...')
-                up = upload_file(port, MAIN_FILE)
+                up = upload_file(port, "local_config.py") and upload_file(port, MAIN_FILE)
 
                 self.log("🔄 Rebooting ESP32...")
                 down = soft_reboot(port)
@@ -334,7 +338,7 @@ class ProgramESP8266Window(CTkToplevel):
                 MAIN_FILE = "main_water.py"
 
                 self.log('Updating main_water.py...')
-                modify_main_py(MAIN_FILE,{"SERVER_IP": ip_address, "WIFI_SSID": ssid, "WIFI_PASS": pwd, "SERVER_PORT": port1, "CLIENT_ID": client_id})
+                modify_main_py(MAIN_FILE,{"SERVER_IP": ip_address, "SERVER_PORT": port1, "CLIENT_ID": client_id})
                 self.log('Updating Files Completed.')
 
                 self.log('Flashing ESP8266 (WATER node)...')
